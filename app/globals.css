@@ -1,26 +1,357 @@
 @import "tailwindcss";
 
+/* ============================================
+   ALDEA — Joyful Modernism Design System
+   Exact port from AI Studio / Stitch export + DESIGN.md
+   Palette: Warm terracotta, sage, cream, organic forms
+   Typography: Literata (serif) + Be Vietnam Pro (sans)
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* === Core Surfaces (Light - Warm & Calm) === */
+  --color-surface: #f5fbf9;
+  --color-surface-dim: #d5dbd9;
+  --color-surface-bright: #f5fbf9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff5f3;
+  --color-surface-container: #e9efed;
+  --color-surface-container-high: #e4e9e7;
+  --color-surface-container-highest: #dee4e2;
+
+  /* === Text & On-Surface === */
+  --color-on-surface: #171d1c;
+  --color-on-surface-variant: #56423c;
+  --color-inverse-surface: #2c3231;
+  --color-inverse-on-surface: #ecf2f0;
+
+  /* === Borders & Outlines === */
+  --color-outline: #8a726b;
+  --color-outline-variant: #ddc0b9;
+
+  /* === Primary — Terracotta (Warm, Nurturing, Action) === */
+  --color-primary: #9d3e20;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #bd5536;
+  --color-on-primary-container: #fffbff;
+  --color-inverse-primary: #ffb59f;
+  --color-terracotta-warm: #D66847;
+
+  /* === Secondary — Sage Green (Trust, Community, Calm) === */
+  --color-secondary: #516447;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d1e6c2;
+  --color-on-secondary-container: #55684b;
+  --color-sage-green: #7C9070;
+
+  /* === Accent & Supporting === */
+  --color-tertiary: #5d5c58;
+  --color-on-tertiary: #ffffff;
+  --color-blush-clay: #EBC9B1;
+  --color-soft-cream: #F9F5F0;
+  --color-deep-moss: #3E4A3D;
+  --color-midnight-slate: #1A1E1E;
+
+  /* === Semantic === */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+
+  /* === Legacy / Convenience aliases (for prototype fidelity) === */
+  --color-background: #f5fbf9;
+  --color-on-background: #171d1c;
+  --color-surface-variant: #dee4e2;
+  --color-surface-tint: #a04022;
+
+  /* === Typography (exact) === */
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Literata", ui-serif, Georgia, "Times New Roman", serif;
+
+  /* === Spacing & Radii (Joyful Modernism) === */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --spacing-base: 8px;
+  --container-max: 1200px;
+  --gutter: 24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark / Cozy mode (optional but ready for future) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-surface: #1a1e1e;
+    --color-surface-container-lowest: #2c3231;
+    --color-surface-container: #3e4a3d;
+    --color-on-surface: #ecf2f0;
+    --color-on-surface-variant: #ddc0b9;
   }
 }
 
+/* === Base === */
+html {
+  font-feature-settings: "kern" "tnum" "cv03";
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
+
+/* === Typography Scale (Joyful Modernism) === */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+h1, .display-lg, .headline-lg {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.display-lg {
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .display-lg {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
+.headline-lg { font-size: 32px; line-height: 40px; font-weight: 600; }
+.headline-md { font-size: 24px; line-height: 32px; font-weight: 600; }
+
+.body-lg { font-size: 18px; line-height: 28px; }
+.body-md { font-size: 16px; line-height: 24px; }
+.label-lg { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.01em; }
+.label-sm { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; }
+
+/* === Organic & Joyful UI Primitives === */
+.organic-blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  transition: border-radius 0.4s ease;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.bento-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.3s ease,
+              border-color 0.2s ease;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.06);
+  border-color: var(--color-sage-green);
+}
+
+/* === Buttons — Pill-shaped, Tactile === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  border-radius: var(--radius-full);
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+.btn-primary:hover {
+  background-color: #80290d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(157 62 32 / 0.25);
+}
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-secondary);
+  border-color: var(--color-sage-green);
+}
+.btn-secondary:hover {
+  background-color: var(--color-secondary-container);
+  border-color: var(--color-sage-green);
+  transform: translateY(-1px);
+}
+
+.btn-tertiary {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  border-color: var(--color-outline-variant);
+}
+.btn-tertiary:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-on-surface-variant);
+}
+.btn-ghost:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+/* Small variant */
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: 9999px;
+}
+
+/* === Cards & Surfaces === */
+.card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+
+.card-elevated {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 4px 20px -4px rgb(0 0 0 / 0.06);
+}
+
+/* === Inputs === */
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--color-on-surface);
+  transition: all 0.2s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-sage-green);
+  box-shadow: 0 0 0 3px rgba(124, 144, 112, 0.12);
+}
+.input::placeholder {
+  color: var(--color-on-surface-variant);
+}
+
+/* === Badges & Tags === */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.badge-free {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+.badge-premium {
+  background: var(--color-primary);
+  color: white;
+}
+
+.badge-b2b {
+  background: var(--color-deep-moss);
+  color: var(--color-soft-cream);
+}
+
+/* === Trust / Privacy Signals === */
+.shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* === Pricing Toggle === */
+.toggle {
+  display: inline-flex;
+  background: var(--color-surface-container);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+.toggle-option {
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.toggle-option.active {
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  color: var(--color-primary);
+}
+
+/* === Modal / Dialog (premium feel) === */
+.modal {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 25px 60px -15px rgb(0 0 0 / 0.15);
+}
+
+/* === Utility: Section rhythm === */
+.section {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+@media (max-width: 768px) {
+  .section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+/* === Scrollbars (subtle) === */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* === Focus states for a11y === */
+:focus-visible {
+  outline: 2px solid var(--color-sage-green);
+  outline-offset: 2px;
+}
+
+/* === Responsive container === */
+.container {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
 }
